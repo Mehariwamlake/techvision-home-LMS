@@ -870,3 +870,268 @@ html[data-theme="dark"] .tv-mobile-theme-row {
 html[data-theme="dark"] .tv-course-title {
   color: #ffffff;
 }
+
+
+
+
+/* =========================================================
+   CUSTOM Dating STYLES
+   ========================================================= */
+
+
+.dating-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+
+  background: linear-gradient(
+    135deg,
+    #ff758c,
+    #ff7eb3,
+    #fda4af
+  );
+}
+
+/* Main card */
+
+.card {
+  width: 100%;
+  max-width: 460px;
+  padding: 45px 30px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 30px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+
+  box-shadow: 0 25px 70px rgba(180, 30, 80, 0.2);
+
+  animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.emoji {
+  font-size: 75px;
+  margin-bottom: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 14px;
+  background: #fff0f4;
+  color: #ff4d79;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+.card h1 {
+  color: #ff4d79;
+  font-size: 29px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.card p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+/* YES button */
+
+.buttons {
+  display: flex;
+  justify-content: center;
+}
+
+.yes-button {
+  border: none;
+  padding: 15px 45px;
+  border-radius: 40px;
+
+  background: linear-gradient(
+    135deg,
+    #ff4d79,
+    #ff174f
+  );
+
+  color: white;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+
+  box-shadow: 0 8px 25px rgba(255, 77, 121, 0.35);
+
+  transition: all 0.3s ease;
+}
+
+.yes-button:hover {
+  transform: scale(1.12);
+  box-shadow: 0 12px 30px rgba(255, 77, 121, 0.5);
+}
+
+/* NO button */
+
+.no-button {
+  position: fixed;
+
+  top: calc(50% + 150px);
+  left: calc(50% + 70px);
+
+  padding: 14px 35px;
+  border: none;
+  border-radius: 40px;
+
+  background: #eeeeee;
+  color: #555;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  white-space: nowrap;
+  cursor: pointer;
+  z-index: 10;
+
+  transition:
+    left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+
+  will-change: left, top;
+}
+
+/* Hint */
+
+.hint {
+  margin-top: 25px;
+  color: #aaa;
+  font-size: 11px;
+}
+
+/* Success message */
+
+.success {
+  color: #ff4d79;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.7;
+  animation: appear 0.6s ease;
+}
+
+.success span {
+  color: #888;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.celebration {
+  font-size: 55px;
+  margin-bottom: 15px;
+}
+
+.love-status {
+  margin-top: 25px;
+  padding: 13px;
+  border-radius: 15px;
+  background: #fff0f4;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Floating hearts */
+
+.hearts {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -60px;
+  font-size: 23px;
+  opacity: 0;
+
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Footer */
+
+footer {
+  position: absolute;
+  bottom: 15px;
+  color: white;
+  font-size: 11px;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .card {
+    padding: 35px 20px;
+  }
+
+  .card h1 {
+    font-size: 24px;
+  }
+
+  .card p {
+    font-size: 13px;
+  }
+
+  .no-button {
+    top: calc(50% + 170px);
+    left: calc(50% + 45px);
+  }
+}
